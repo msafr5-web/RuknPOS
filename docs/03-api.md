@@ -289,7 +289,7 @@ HTTP/1.1 422 Unprocessable Content
 Content-Type: application/problem+json
 
 {
-  "type": "https://docs.m3ahd.app/errors/discount-limit-exceeded",
+  "type": "https://docs.ruknpos.app/errors/discount-limit-exceeded",
   "title": "الخصم يتجاوز الحد المسموح",
   "status": 422,
   "code": "DISCOUNT_LIMIT_EXCEEDED",

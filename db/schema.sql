@@ -1,5 +1,5 @@
 -- =====================================================================
--- m3ahd — SaaS POS for Restaurants & Cafes
+-- RuknPOS — SaaS POS for Restaurants & Cafes
 -- PostgreSQL 16 schema (shared-schema multi-tenancy + Row Level Security)
 --
 -- Conventions
