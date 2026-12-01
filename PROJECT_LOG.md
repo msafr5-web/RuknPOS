@@ -25,3 +25,9 @@
 - **ماذا:** أُنشئ مستودع خاص https://github.com/msafr5-web/RuknPOS ورُبط كـ origin ورُفع إليه كامل التاريخ. استُبدل اسم m3ahd بـ RuknPOS داخل README وschema.sql وdocs (ومنها رابط الأخطاء docs.ruknpos.app — اسم نطاق افتراضي).
 - المستودع القديم msafr5-web/m3ahd ما زال موجوداً (لم يُحذف).
 - **لماذا:** اعتماد الاسم التجاري الجديد للمنتج.
+
+## 2026-12-01 — هيكل أولي لتطبيق NestJS (apps/api)
+- **التعليمات:** طلب المالك تشغيل المشروع على Vercel وظهور صفحة بدل الخطأ، والمشروع في Vercel كان بإعداد "Other" بلا كود تطبيق.
+- **ماذا أُنشئ:** `apps/api/` بهيكل NestJS حسب ADR-02 في `docs/01-architecture.md`: `package.json` (Node 22+)، `tsconfig.json`، `nest-cli.json`، و`src/main.ts` و`app.module.ts` و`app.controller.ts` مع مسارين: `/` و`/health`.
+- **التحقق:** لم يُشغَّل `npm install` ولا `nest build` في هذه الجلسة (الشبكة مقيّدة)، فالتحقق من البناء معلّق.
+- **لماذا:** إعطاء Vercel تطبيقاً قابلاً للبناء والتشغيل، بما يطابق التقنية المعتمدة في الوثائق.
