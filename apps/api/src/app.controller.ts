@@ -16,7 +16,7 @@ export class AppController {
     const rows = ENDPOINTS.map(([m, p, d]) => `<tr><td>${m}</td><td><code>${p}</code></td><td>${d}</td></tr>`).join('');
     return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>RuknPOS API</title>
 <style>body{font-family:system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 16px;color:#222}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:right}code{direction:ltr;display:inline-block}</style>
-</head><body><h1>RuknPOS API</h1><p>واجهات مرحلة أولى من <code>docs/03-api.md</code>. التخزين في الذاكرة مؤقتاً، والمصادقة والتسعير لم تُنفَّذ بعد.</p>
+</head><body><h1>RuknPOS API</h1><p>واجهات مرحلة أولى من <code>docs/03-api.md</code>. التخزين في الذاكرة مؤقتاً. واجهات الطلبات تتطلب Authorization: Bearer بتوكن من إعداد API_TOKEN. الضريبة 15% شاملة للسعر، والخصومات والرسوم لم تُنفَّذ بعد.</p>
 <table><tr><th>الطريقة</th><th>المسار</th><th>الوصف</th></tr>${rows}</table></body></html>`;
   }
 
