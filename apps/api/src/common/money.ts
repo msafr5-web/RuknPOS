@@ -18,3 +18,8 @@ export function formatDecimal(scaled: bigint): string {
   const frac = (abs % SCALE).toString().padStart(4, '0');
   return `${negative ? '-' : ''}${whole}.${frac}`;
 }
+
+// ضرب مبلغ عشري في كمية عشرية؛ النتيجة بنفس المقياس (4 منازل)
+export function mulDecimal(a: bigint, b: bigint): bigint {
+  return (a * b) / SCALE;
+}

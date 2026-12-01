@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { createHash } from 'crypto';
-import { formatDecimal, parseDecimal } from '../common/money';
+import { formatDecimal, mulDecimal, parseDecimal } from '../common/money';
 
 export interface OrderLine {
   id: string;
@@ -62,7 +62,7 @@ export class OrdersStore {
   static recalc(order: Order) {
     let subtotal = 0n;
     for (const line of order.lines) {
-      line.line_total = formatDecimal(parseDecimal(line.unit_price) * parseDecimal(line.qty));
+      line.line_total = formatDecimal(mulDecimal(parseDecimal(line.unit_price), parseDecimal(line.qty)));
       subtotal += parseDecimal(line.line_total);
     }
     order.subtotal = formatDecimal(subtotal);
