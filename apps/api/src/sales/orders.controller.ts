@@ -1,4 +1,5 @@
-import { Body, Controller, Get, Headers, Param, Post, Query, Res, HttpCode } from '@nestjs/common';
+import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Res, UseGuards } from '@nestjs/common';
+import { ApiTokenGuard } from '../common/auth.guard';
 import { randomUUID } from 'crypto';
 import { Response } from 'express';
 import { parseDecimal } from '../common/money';
@@ -30,6 +31,7 @@ function validateLine(l: { item_id?: string; qty?: string; unit_price?: string }
   }
 }
 
+@UseGuards(ApiTokenGuard)
 @Controller('v1/sales/orders')
 export class OrdersController {
   constructor(private readonly store: OrdersStore) {}
@@ -78,9 +80,13 @@ export class OrdersController {
         qty: l.qty,
         unit_price: l.unit_price,
         line_total: '0.0000',
+        net: '0.0000',
+        vat: '0.0000',
         notes: l.notes,
       })),
-      subtotal: '0.0000',
+      subtotal_excl: '0.0000',
+      vat_total: '0.0000',
+      grand_total: '0.0000',
       version: 1,
       opened_at: body.opened_at ?? new Date().toISOString(),
     };
@@ -138,6 +144,8 @@ export class OrdersController {
           qty: l.qty,
           unit_price: l.unit_price,
           line_total: '0.0000',
+        net: '0.0000',
+        vat: '0.0000',
           notes: l.notes,
         }),
       ),

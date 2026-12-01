@@ -1,12 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { createHash } from 'crypto';
 import { formatDecimal, mulDecimal, parseDecimal } from '../common/money';
+import { priceInclusive } from '../common/pricing';
 
 export interface OrderLine {
   id: string;
   item_id: string;
   qty: string;
   unit_price: string;
+  net: string;
+  vat: string;
   line_total: string;
   notes?: string;
 }
@@ -18,7 +21,9 @@ export interface Order {
   status: 'open' | 'cancelled';
   currency: string;
   lines: OrderLine[];
-  subtotal: string;
+  subtotal_excl: string;
+  vat_total: string;
+  grand_total: string;
   version: number;
   opened_at: string;
 }
@@ -29,7 +34,7 @@ interface IdempotencyEntry {
   response: unknown;
 }
 
-// تخزين في الذاكرة فقط: يُفقد عند إعادة تشغيل الخادم. ليس قاعدة بيانات حقيقية بعد.
+// تخزين في الذاكرة فقط: يُفقد عند إعادة تشغيل الخادم. يُستبدل بقاعدة بيانات.
 @Injectable()
 export class OrdersStore {
   private orders = new Map<string, Order>();
@@ -61,10 +66,20 @@ export class OrdersStore {
 
   static recalc(order: Order) {
     let subtotal = 0n;
+    let vat = 0n;
+    let grand = 0n;
     for (const line of order.lines) {
-      line.line_total = formatDecimal(mulDecimal(parseDecimal(line.unit_price), parseDecimal(line.qty)));
-      subtotal += parseDecimal(line.line_total);
+      const raw = mulDecimal(parseDecimal(line.unit_price), parseDecimal(line.qty));
+      const p = priceInclusive(raw);
+      line.line_total = formatDecimal(p.gross);
+      line.net = formatDecimal(p.net);
+      line.vat = formatDecimal(p.vat);
+      subtotal += p.net;
+      vat += p.vat;
+      grand += p.gross;
     }
-    order.subtotal = formatDecimal(subtotal);
+    order.subtotal_excl = formatDecimal(subtotal);
+    order.vat_total = formatDecimal(vat);
+    order.grand_total = formatDecimal(grand);
   }
 }

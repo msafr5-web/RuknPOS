@@ -23,3 +23,13 @@ export function formatDecimal(scaled: bigint): string {
 export function mulDecimal(a: bigint, b: bigint): bigint {
   return (a * b) / SCALE;
 }
+
+// قسمة مع تقريب نصف لأعلى (a, b موجبان)
+export function roundHalfUpDiv(a: bigint, b: bigint): bigint {
+  return (2n * a + b) / (2n * b);
+}
+
+// تقريب المبلغ (بمقياس 4 منازل) إلى هللة واحدة (منزلتين)
+export function roundToCents(scaled: bigint): bigint {
+  return roundHalfUpDiv(scaled, 100n) * 100n;
+}
